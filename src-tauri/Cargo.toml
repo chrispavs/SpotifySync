@@ -1,0 +1,44 @@
+[package]
+name = "spotifysyncapp"
+version = "0.1.0"
+description = "Watch Spotify playlists and sync missing tracks to local folders"
+authors = ["Pavs"]
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "spotifysyncapp_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri-plugin-dialog = "2.8.4"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "full"] }
+rspotify = { version = "0.16.1", features = ["client-reqwest", "reqwest-native-tls", "cli"] }
+dirs = "7.0.0"
+chrono = { version = "0.4.45", features = ["serde"] }
+uuid = { version = "1.29.3", features = ["v4"] }
+regex = "1.13.2"
+thiserror = "2.0.21"
+anyhow = "1.0.105"
+open = "5.4.5"
+reqwest = { version = "0.12", default-features = false, features = ["json", "native-tls"] }
+
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
